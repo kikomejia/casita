@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    // Collection: members, events, goals, chores, rewards, settings
+    // All documents MUST have a 'uid' field matching the owner's Firebase Auth UID.
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner() {
+      return isAuthenticated() && 
+             (resource == null || resource.data.uid == request.auth.uid) &&
+             (request.resource == null || request.resource.data.uid == request.auth.uid);
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+             (request.auth.token.email == "kikomejia@gmail.com" && request.auth.token.email_verified == true);
+    }
+
+    // Allow read/write if the user is the owner or an admin
+    match /{collection}/{docId} {
+      allow read, write: if isAuthenticated() && (isOwner() || isAdmin());
+    }
+
+    // Special case for users collection if needed later
+    match /users/{userId} {
+      allow read, write: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+    }
+  }
+}

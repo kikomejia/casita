@@ -1,0 +1,17 @@
+{
+  "name": "Casita",
+  "short_name": "Casita",
+  "description": "App for Family Calendar and Chores Tracking",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e81cff",
+  "theme_color": "#e81cff",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

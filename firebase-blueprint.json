@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "FamilyMember": {
+      "title": "Family Member",
+      "description": "A member of the family (parent or child)",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["parent", "child"] },
+        "points": { "type": "number" },
+        "lifetime_points": { "type": "number" },
+        "color": { "type": "string" },
+        "avatar_url": { "type": "string" },
+        "avatar_config": { "type": "string" },
+        "chores": { "type": "array", "items": { "type": "string" } },
+        "uid": { "type": "string" }
+      },
+      "required": ["name", "role", "points"]
+    },
+    "CalendarEvent": {
+      "title": "Calendar Event",
+      "description": "An event on the family calendar",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "type": { "type": "string" },
+        "member_id": { "type": "string" },
+        "uid": { "type": "string" }
+      },
+      "required": ["title", "date", "type"]
+    },
+    "FamilyGoal": {
+      "title": "Family Goal",
+      "description": "A shared family goal to earn a reward",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "target_points": { "type": "number" },
+        "current_points": { "type": "number" },
+        "reward": { "type": "string" },
+        "is_active": { "type": "boolean" },
+        "uid": { "type": "string" }
+      },
+      "required": ["title", "target_points", "current_points"]
+    },
+    "Chore": {
+      "title": "Chore",
+      "description": "A chore assigned to a member",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "member_id": { "type": "string" },
+        "is_completed": { "type": "boolean" },
+        "points": { "type": "number" },
+        "uid": { "type": "string" }
+      },
+      "required": ["title", "member_id", "is_completed"]
+    },
+    "RewardLog": {
+      "title": "Reward Log",
+      "description": "A log of rewards earned",
+      "type": "object",
+      "properties": {
+        "member_id": { "type": "string" },
+        "reward_title": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "uid": { "type": "string" }
+      },
+      "required": ["member_id", "reward_title", "date"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Family-wide settings",
+      "type": "object",
+      "properties": {
+        "chores": { "type": "array", "items": { "type": "string" } },
+        "prizes": { "type": "array", "items": { "type": "string" } },
+        "event_types": { "type": "array", "items": { "type": "string" } },
+        "pin": { "type": "string" },
+        "uid": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/members": { "schema": "FamilyMember", "description": "Collection of family members" },
+    "/events": { "schema": "CalendarEvent", "description": "Collection of calendar events" },
+    "/goals": { "schema": "FamilyGoal", "description": "Collection of family goals" },
+    "/chores": { "schema": "Chore", "description": "Collection of chores" },
+    "/rewards": { "schema": "RewardLog", "description": "Collection of reward logs" },
+    "/settings": { "schema": "Settings", "description": "Family settings" }
+  }
+}

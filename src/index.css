@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: hsl(300 100% 55%);
+  --color-secondary: hsl(180 100% 50%);
+  --color-accent: hsl(120 100% 50%);
+  --color-neon-orange: hsl(30 100% 55%);
+  --color-neon-purple: hsl(270 100% 65%);
+  --color-background: #f9fafb;
+  --color-muted: hsl(220 14% 96%);
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html, body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: #111;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100%;
+}
